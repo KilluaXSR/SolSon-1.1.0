@@ -233,7 +233,7 @@ fun SettingsScreen(
                                             color = if (settings.visualSystem == AppVisualSystem.FIBER) {
                                                 palette.accentSilver
                                             } else {
-                                                palette.borderHairline
+                                                palette.hairlineBorder
                                             },
                                             shape = RoundedCornerShape(10.dp)
                                         ),
@@ -286,13 +286,13 @@ fun SettingsScreen(
                                         .fillMaxWidth()
                                         .height(64.dp)
                                         .clip(RoundedCornerShape(10.dp))
-                                        .background(palette.surfaceCard)
+                                        .background(palette.platePrimary)
                                         .border(
                                             width = if (settings.visualSystem == AppVisualSystem.CLASSIC) 1.5.dp else 1.dp,
                                             color = if (settings.visualSystem == AppVisualSystem.CLASSIC) {
                                                 palette.accentSilver
                                             } else {
-                                                palette.borderHairline
+                                                palette.hairlineBorder
                                             },
                                             shape = RoundedCornerShape(10.dp)
                                         )
