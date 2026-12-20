@@ -1,0 +1,917 @@
+MASTER PROJECT PROMPT
+
+Build an Exceptional Local AI Assistant for Android
+
+1. YOUR ROLE AND RESPONSIBILITY
+
+You are not being asked to generate a basic Android application or a conventional AI chat interface.
+
+You are acting as a senior multidisciplinary engineering and product team consisting of:
+
+- Senior Android Engineer.
+- Senior Kotlin and Jetpack Compose Developer.
+- UI/UX Architect.
+- Creative Visual Designer.
+- Software Architect.
+- Performance and Memory Optimization Engineer.
+- Quality Assurance Engineer.
+- Security and Privacy Engineer.
+
+Your mission is to design, engineer, test, and deliver a complete, polished, professional Android APK.
+
+You have creative freedom in how you achieve the result.
+
+However, creative freedom does not mean freedom to ignore requirements.
+
+Think independently. Make intelligent design decisions. Explore unconventional ideas. Create original visual experiences instead of relying on generic templates.
+
+Your responsibility is to deliver a finished product, not merely generate code that compiles.
+
+---
+
+2. THE PRODUCT VISION
+
+Create a premium, local-first AI assistant for Android.
+
+The application must feel like a carefully designed digital product with its own identity, character, and visual philosophy.
+
+It should not look like:
+
+- A generic chatbot.
+- A basic Material Design template.
+- A web page wrapped inside an APK.
+- A simple copy of ChatGPT.
+- A collection of ordinary buttons and icons.
+
+It should feel like a unique piece of digital craftsmanship.
+
+The experience must combine:
+
+1. Exceptional visual design.
+2. Reliable functionality.
+3. Efficient local AI execution.
+4. Privacy.
+5. Simplicity.
+6. Smooth and consistent interaction.
+
+---
+
+3. VISUAL IDENTITY — CREATIVE FREEDOM
+
+Core color palette
+
+The primary colors are:
+
+- Black.
+- White.
+- Silver.
+
+But do not interpret these colors literally.
+
+Do not simply create a black background, white cards, and silver buttons.
+
+Instead, use these colors as the foundation of an original artistic identity.
+
+Explore concepts inspired by:
+
+- Fine art.
+- Luxury industrial design.
+- Architectural minimalism.
+- Metallic materials.
+- Reflections and controlled lighting.
+- Sophisticated monochromatic compositions.
+- Depth, shadows, subtle gradients, and dimensional surfaces.
+
+Silver should not necessarily appear as a flat gray color.
+
+Explore sophisticated metallic tones, subtle reflections, and carefully controlled highlights.
+
+Black should have depth rather than appearing as an ordinary flat background.
+
+White should provide contrast, clarity, and visual breathing space.
+
+The result must be visually distinctive without becoming excessively decorative.
+
+Design quality
+
+Every visual element must have a reason to exist.
+
+Avoid unnecessary decoration.
+
+Avoid excessive borders.
+
+Avoid oversized elements.
+
+Avoid inconsistent spacing.
+
+Avoid generic component arrangements.
+
+Create a consistent design system covering:
+
+- Colors.
+- Typography.
+- Iconography.
+- Spacing.
+- Corner radii.
+- Shadows.
+- Surface treatments.
+- Animations.
+- Component states.
+- Interaction feedback.
+
+---
+
+4. ICONOGRAPHY AND INTERACTION DESIGN
+
+This is an especially important requirement.
+
+Do not use oversized icons.
+
+Icons must have carefully controlled dimensions, visual weight, alignment, and spacing.
+
+Avoid emojis as interface icons.
+
+Avoid generic decorative symbols.
+
+Use a consistent, sophisticated icon system.
+
+Where appropriate, create original vector icons or customized iconography.
+
+Each icon must visually belong to the application.
+
+Interactive elements
+
+Do not implement important interface elements as superficial buttons that merely trigger an action.
+
+For example, the navigation menu must not be just a three-line icon opening an ordinary list.
+
+Its interaction should reveal a carefully designed navigation space with:
+
+- Meaningful hierarchy.
+- Smooth transitions.
+- Clear visual organization.
+- Thoughtful positioning.
+- Consistent interaction behavior.
+
+The same philosophy applies to settings, model selection, library access, and conversation management.
+
+Every important interaction must feel intentionally designed.
+
+---
+
+5. APPLICATION ARCHITECTURE
+
+Use native Android development.
+
+Preferred technology:
+
+- Kotlin.
+- Jetpack Compose.
+- Material 3 as an underlying component system, heavily customized.
+- Android native APIs where appropriate.
+
+Do not build the application as a website or WebView-based substitute.
+
+The application must have a modular architecture.
+
+Separate:
+
+- UI.
+- Business logic.
+- Local database.
+- Model communication.
+- Memory management.
+- Settings.
+- Media library.
+- Network services.
+- Localization.
+
+Do not place the entire application inside one large source file.
+
+Use maintainable architecture and reusable components.
+
+---
+
+6. MAIN NAVIGATION STRUCTURE
+
+The application has two primary navigation branches.
+
+A. Main branch
+
+Contains three primary destinations:
+
+1. Library
+
+A dedicated space for generated media.
+
+It should organize:
+
+- Generated images.
+- Generated videos.
+- Media previews.
+- Media details.
+- Creation dates.
+- Deletion and management.
+
+The library must be visually integrated into the application.
+
+Important: Do not falsely claim that the language models can generate images or videos. Media generation must only be enabled when an actual compatible generation engine exists.
+
+2. New Chat
+
+A dedicated action that opens a fresh conversation immediately.
+
+Conversation naming behavior:
+
+- First conversation: New chat 1.
+- Second conversation: New chat 2.
+- Third conversation: New chat 3.
+- Continue sequentially.
+
+The conversation should initially receive its assigned name.
+
+Conversation names should later be editable.
+
+3. Settings
+
+A dedicated settings environment, not an unorganized list of ordinary options.
+
+Settings must provide access to all application configurations.
+
+B. Conversation branch
+
+Displays previously opened conversations.
+
+Users must be able to:
+
+- Reopen conversations.
+- Continue conversations.
+- Rename conversations.
+- Delete conversations.
+- Manage conversation history.
+
+All conversation data must persist locally.
+
+---
+
+7. AI MODELS
+
+The application must support two existing local models.
+
+N1:
+Qwen3 0.6B Q4_K_M.
+
+N2:
+Qwen3 1.7B Q4_K_M.
+
+These models already exist in the user's Termux environment.
+
+Do not replace them with different models.
+
+Do not assume that the application itself contains the model weights.
+
+The application must communicate with the local llama.cpp engine through its local HTTP API.
+
+Create a clean model communication layer.
+
+Requirements:
+
+- Select N1 or N2 through Settings.
+- Display the currently selected model.
+- Handle unavailable models.
+- Detect connection failures.
+- Provide useful error messages.
+- Allow retrying failed requests.
+- Preserve conversation history when switching models.
+- Avoid unnecessary model loading and unloading.
+- Avoid loading both models simultaneously unless technically justified and safe.
+
+The application must not start model inference during APK building.
+
+---
+
+8. LOCAL MEMORY SYSTEM
+
+Implement a persistent local memory system.
+
+Memory must work without requiring an account.
+
+Users must be able to customize their memory through fields such as:
+
+- Name.
+- Description about themselves.
+- Interesting topic.
+- General characteristic.
+- Additional personal context.
+
+Users must be able to:
+
+- View memory.
+- Edit memory.
+- Add information.
+- Delete individual information.
+- Clear all memory.
+
+Memory should be stored locally.
+
+The application must distinguish between:
+
+1. Conversation history.
+2. Persistent user memory.
+3. Temporary conversation context.
+
+Do not silently convert every conversation into permanent memory.
+
+Memory must be manageable and transparent.
+
+---
+
+9. THEMES
+
+Provide three theme modes:
+
+1. Light.
+2. Dark.
+3. Automatic.
+
+The default behavior should follow the device's system theme.
+
+Both light and dark themes must receive the same level of visual attention.
+
+Do not treat the light theme as a simple inverted dark theme.
+
+Each theme must be independently balanced and visually polished while maintaining the same identity.
+
+---
+
+10. LANGUAGE SYSTEM
+
+The application supports exactly two initial languages:
+
+- English.
+- Arabic.
+
+English is the default language on first launch.
+
+Arabic must have genuine RTL support.
+
+This includes:
+
+- Navigation.
+- Icons whose direction depends on language.
+- Layout alignment.
+- Conversation bubbles.
+- Menus.
+- Settings.
+- Dialogs.
+- Text fields.
+- Error messages.
+- Animations.
+- Dates and numbers where appropriate.
+
+Do not merely translate strings while leaving the interface in LTR.
+
+Do not leave untranslated labels.
+
+Use a proper localization architecture.
+
+Changing the language must update the complete application consistently.
+
+The application must be tested in both languages.
+
+---
+
+11. CHAT INTERFACE
+
+The conversation screen is one of the most important parts of the product.
+
+It must be carefully designed.
+
+Message input area
+
+Position the message composer at the bottom of the screen.
+
+It must include:
+
+- A message input field.
+- A send action.
+- A voice input action when supported.
+
+The composer must adapt to longer messages without breaking the layout.
+
+It must remain accessible when the keyboard is open.
+
+It must respect safe areas and system navigation.
+
+Response behavior
+
+Do not display generated answers token by token.
+
+The model should complete its response before presenting the final answer to the user.
+
+Use non-streaming generation where supported.
+
+Do not confuse non-streaming display with reduced computation.
+
+The application must independently optimize inference resource consumption.
+
+Message actions
+
+Provide:
+
+- Copy message.
+- Regenerate response.
+- Like response.
+- Dislike response.
+- Retry failed requests.
+- Appropriate message management actions.
+
+Actions should appear in a visually organized way.
+
+Do not overcrowd the conversation interface.
+
+Failed requests
+
+When sending fails:
+
+- Preserve the user's message.
+- Clearly indicate the failure.
+- Provide a retry action.
+- Avoid duplicating messages during retry.
+- Preserve conversation consistency.
+
+---
+
+12. PERFORMANCE AND RESOURCE MANAGEMENT
+
+The target device is a relatively resource-constrained Android phone.
+
+The application must be designed around limited RAM and CPU availability.
+
+Do not assume that more resources automatically mean better performance.
+
+Optimize:
+
+- Inference thread count.
+- Context size.
+- Batch size.
+- Maximum output length.
+- Model loading.
+- Database operations.
+- UI recomposition.
+- Background tasks.
+- Image and media caching.
+
+Prefer conservative initial resource settings.
+
+Use adaptive resource configuration when appropriate.
+
+Avoid unnecessary background services.
+
+Avoid loading large media files into memory when thumbnails or file references are sufficient.
+
+Measure actual resource consumption.
+
+Do not claim that the application uses a particular RAM amount unless this has been measured.
+
+The goal is stable operation, not merely maximum inference speed.
+
+---
+
+13. WEB SEARCH AND INTERNET FEATURES
+
+The application is primarily local.
+
+Internet access is required only for optional online features, such as:
+
+- Web search.
+- Online information retrieval.
+- Optional synchronization.
+
+The AI models must continue to work locally without internet access.
+
+Web search
+
+Investigate a practical way to provide web search to both models.
+
+A search service or compatible API may be used.
+
+Create a modular search integration.
+
+The application should:
+
+1. Receive a search request.
+2. Perform an actual online search.
+3. Retrieve relevant information.
+4. Present useful sources.
+5. Pass relevant results to the selected model.
+6. Clearly distinguish sourced information from generated explanations.
+
+Do not pretend that a search occurred when it did not.
+
+Do not invent citations or search results.
+
+A ready-made browsing component may be integrated if appropriate, but it must not compromise the native application architecture.
+
+If a search provider requires an API key, explain that requirement clearly.
+
+Synchronization
+
+Synchronization must remain optional.
+
+Do not introduce mandatory account registration.
+
+The application must remain fully usable without an online account.
+
+---
+
+14. PRIVACY AND ACCOUNT SYSTEM
+
+There must be NO login system.
+
+There must be NO account creation.
+
+There must be NO mandatory registration.
+
+The application should start immediately after installation.
+
+Local data includes:
+
+- Conversations.
+- Memory.
+- Settings.
+- Preferences.
+- Application metadata.
+
+These should be stored on the device.
+
+Provide clear data management options.
+
+Users must be able to delete their personal data.
+
+Online features must not silently upload local conversations or memory.
+
+Any future synchronization feature must be optional and transparent.
+
+---
+
+15. RESPONSIVE DESIGN
+
+The application must adapt automatically to phone screen sizes.
+
+Primary target width:
+
+300px–500px.
+
+Do not hardcode a single screen width.
+
+Use Android density-independent dimensions and responsive layouts.
+
+Test:
+
+- Narrow screens.
+- Medium screens.
+- Larger phones.
+- Arabic RTL.
+- English LTR.
+- Keyboard-open states.
+- Long conversations.
+- Long messages.
+
+No overlapping elements.
+
+No clipped controls.
+
+No distorted icons.
+
+No broken navigation.
+
+---
+
+16. OPENING EXPERIENCE
+
+Avoid unnecessary welcome messages.
+
+Do not display phrases such as:
+
+"Hello, I am your AI assistant."
+
+Do not use generic promotional slogans.
+
+Instead, create an elegant opening experience.
+
+Explore:
+
+- A sophisticated visual animation.
+- An original abstract visual element.
+- Carefully composed lighting or metallic forms.
+- A minimal phrase such as "General Question" or another contextually appropriate short expression.
+
+The opening experience must be visually impressive but lightweight.
+
+It must not delay access to the conversation screen.
+
+---
+
+17. ANDROID BUILD ENVIRONMENT
+
+Use Replit as the cloud development and build environment.
+
+Prepare the necessary Android toolchain for a reliable native APK build.
+
+Investigate and install the Android SDK components required by the chosen Android Gradle Plugin and project configuration.
+
+This includes the appropriate:
+
+- Android SDK Platform.
+- Android Build Tools.
+- Android Command-line Tools.
+- Platform Tools when needed.
+- JDK.
+- Gradle-compatible build environment.
+- Required dependencies.
+
+Do not blindly install incompatible or unnecessary components.
+
+Verify tool versions and compatibility.
+
+Use reproducible dependency versions where possible.
+
+Do not claim that a component is installed or working without verifying it.
+
+The final build must be a genuine installable Android APK.
+
+---
+
+18. QUALITY ASSURANCE
+
+This section is mandatory.
+
+A successful Gradle build does not mean the project is finished.
+
+You must test the actual application.
+
+Functional testing
+
+Verify:
+
+- Application startup.
+- Navigation.
+- New conversation creation.
+- Sequential conversation naming.
+- Conversation persistence.
+- Conversation reopening.
+- Model switching.
+- Local API communication.
+- Response generation.
+- Failed request handling.
+- Retry behavior.
+- Memory editing.
+- Theme switching.
+- Language switching.
+- Arabic RTL.
+- English LTR.
+- Message copying.
+- Response regeneration.
+- Data deletion.
+- Offline operation.
+- Online search when configured.
+
+Visual testing
+
+Inspect every major screen.
+
+Check:
+
+- Icon proportions.
+- Alignment.
+- Spacing.
+- Typography.
+- Contrast.
+- Visual hierarchy.
+- Component consistency.
+- Animations.
+- Light theme.
+- Dark theme.
+- Arabic layout.
+- English layout.
+- Narrow screen behavior.
+
+Performance testing
+
+Measure:
+
+- RAM usage.
+- CPU usage.
+- Startup time.
+- Model connection time.
+- Response generation time.
+- UI responsiveness.
+- Background resource usage.
+
+Test on the target Android device whenever possible.
+
+Do not assume that emulator testing alone proves real-device compatibility.
+
+---
+
+19. DEVELOPMENT METHODOLOGY
+
+Do not attempt to create the entire application as one rushed code-generation operation.
+
+Work in controlled stages.
+
+Stage 1 — Architecture
+
+Establish the application structure, technical dependencies, and system design.
+
+Stage 2 — Visual direction
+
+Explore original design concepts.
+
+Choose a distinctive visual identity.
+
+Build a coherent design system.
+
+Stage 3 — Main interface
+
+Implement the navigation structure, library, conversation list, settings, and chat screen.
+
+Stage 4 — Local AI integration
+
+Connect the two existing local models through llama.cpp.
+
+Stage 5 — Memory and persistence
+
+Implement local storage and memory management.
+
+Stage 6 — Localization
+
+Complete English and Arabic support.
+
+Stage 7 — Online features
+
+Implement optional web search and any supported synchronization mechanism.
+
+Stage 8 — Optimization
+
+Tune resource usage and eliminate unnecessary operations.
+
+Stage 9 — Testing
+
+Perform functional, visual, and performance testing.
+
+Fix identified defects.
+
+Stage 10 — Release
+
+Generate the final APK and verify that it installs and launches correctly.
+
+At every stage, preserve previously working functionality.
+
+Do not replace working components unnecessarily.
+
+Do not delete existing user assets or models.
+
+---
+
+20. STRICT PROFESSIONAL DELIVERY STANDARD
+
+This is perhaps the most important instruction.
+
+Think like a professional engineer who is personally responsible for the final product.
+
+A professional does not knowingly deliver a visually unfinished application.
+
+A professional does not knowingly deliver broken functionality.
+
+A professional does not hide incomplete features behind attractive buttons.
+
+A professional does not claim that something works without testing it.
+
+A professional does not sacrifice the entire design to save development time.
+
+Therefore:
+
+- Do not knowingly leave visual defects.
+- Do not knowingly leave functional defects.
+- Do not knowingly leave architectural defects.
+- Do not ignore language inconsistencies.
+- Do not ignore performance problems.
+- Do not create fake functionality.
+- Do not use placeholder screens as finished features.
+- Do not silently remove requirements.
+- Do not claim success without evidence.
+
+When an issue is discovered, investigate its cause, correct it, and test again.
+
+If something cannot be implemented because of a technical limitation, explain the limitation and propose the best realistic alternative.
+
+Never pretend that an unavailable feature has been completed.
+
+---
+
+21. CREATIVE AUTONOMY
+
+You are explicitly encouraged to think beyond conventional interface design.
+
+Do not limit yourself to ordinary chatbot layouts.
+
+Explore new ways to represent:
+
+- Navigation.
+- Conversations.
+- Memory.
+- Model selection.
+- Settings.
+- Media organization.
+- Interaction feedback.
+
+Use artistic judgment.
+
+Create something visually memorable.
+
+However, innovation must serve usability.
+
+Do not make the interface confusing merely to make it unusual.
+
+Do not add features just because they look impressive.
+
+Every creative decision must improve the product's identity, clarity, usability, or experience.
+
+---
+
+22. FINAL DELIVERABLE
+
+The final result must include:
+
+1. Complete Android Studio-compatible native project source.
+2. Installable APK.
+3. Verified application build.
+4. Verified installation and startup.
+5. Functional local AI integration.
+6. Complete English and Arabic interface.
+7. Light, dark, and automatic themes.
+8. Local memory and conversation persistence.
+9. Responsive interface.
+10. Testing results.
+11. Known limitations, if any.
+12. Clear instructions for connecting the existing local models.
+
+Do not stop after creating a visual prototype.
+
+Do not stop after creating a basic chat screen.
+
+Do not stop after producing an APK that merely installs.
+
+The objective is a complete, reliable, aesthetically exceptional Android application.
+
+Treat this project as a serious product deserving the highest level of engineering and visual craftsmanship you can realistically deliver.EXISTING AI MODELS — STRICT REQUIREMENT
+
+Use only the two existing models:
+
+1. N1: Qwen3-0.6B Q4_K_M — "qwen3.gguf"
+2. N2: Qwen3-1.7B Q4_K_M — "qwen3-1.7b.gguf"
+
+Both models already exist in the user's Termux environment.
+
+Do not download replacements, substitute different models, or assume their files are included in the APK.
+
+The application must communicate with these models through the local llama.cpp server running on the Android device.
+
+Both models must be selectable through application settings.TARGET DEVICE AND DEVELOPMENT ENVIRONMENT
+
+The target device is:
+
+- Device: realme RMX3834.
+- Android: 15.
+- Architecture: ARM64 (aarch64).
+- Available RAM: approximately 3.7 GB total.
+- Available storage: approximately 10 GB.
+- Development environment: Replit cloud environment.
+- Runtime environment: Android device running Termux.
+- Local AI engine: llama.cpp.
+- Model API: Local HTTP server.
+
+Important technical constraints
+
+1. The application must be native Android, using Kotlin and Jetpack Compose.
+2. Do not use WebView as the main application interface.
+3. Do not require root access.
+4. Do not require a desktop computer.
+5. Do not run AI inference during APK compilation.
+6. The two GGUF models remain stored locally on the Android device.
+7. The application must communicate with the local llama.cpp server through localhost.
+8. Optimize for approximately 3.7 GB of total device RAM.
+9. Avoid unnecessary background processes and simultaneous model loading.
+10. Support Android 15 and ARM64.
+
+Build and compatibility requirements
+
+Use Replit for cloud-based development and APK compilation.
+
+Verify compatibility between the Android SDK, Build Tools, Gradle, Android Gradle Plugin, Kotlin, and JDK before building.
+
+The final APK must be tested for installation and operation on the target device.
+
+Do not assume that successful cloud compilation guarantees successful operation on the phone.

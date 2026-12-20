@@ -1,0 +1,6 @@
+{
+  "name": "SolSon",
+  "description": "Local-first smart assistant with llama.cpp Qwen3 integration, persistent device memory, bilingual English/Arabic RTL support, and an integrated online web browser.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
