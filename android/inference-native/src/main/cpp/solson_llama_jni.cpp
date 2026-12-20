@@ -89,7 +89,7 @@ std::string detect_simd_features() {
     #endif
     if (ggml_cpu_has_dotprod()) feats.emplace_back("dotprod");
     if (ggml_cpu_has_fp16_va()) feats.emplace_back("fp16");
-    if (ggml_cpu_has_i8mm()) feats.emplace_back("i8mm");
+    if (ggml_cpu_has_matmul_int8()) feats.emplace_back("i8mm");
     if (ggml_cpu_has_sve()) feats.emplace_back("sve");
     std::ostringstream os;
     for (size_t i = 0; i < feats.size(); ++i) {
