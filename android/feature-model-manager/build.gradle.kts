@@ -31,6 +31,7 @@ dependencies {
     api(project(":core:database"))
     api(project(":core:settings"))
     api(project(":core:ui"))
+    api(project(":core:experience-api"))
     api(project(":inference:api"))
 
     implementation(platform(libs.androidx.compose.bom))
