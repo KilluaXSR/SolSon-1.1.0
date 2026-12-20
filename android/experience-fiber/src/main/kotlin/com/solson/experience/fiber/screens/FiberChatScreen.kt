@@ -292,10 +292,11 @@ fun FiberChatScreen(
     Scaffold(
         containerColor = palette.m0Canvas,
         contentWindowInsets = WindowInsets(0, 0, 0, 0)
-    ) { _ ->
+    ) { innerPadding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .padding(innerPadding)
                 .background(palette.m0Canvas)
                 .statusBarsPadding()
                 .navigationBarsPadding()
